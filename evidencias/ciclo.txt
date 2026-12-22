@@ -1,0 +1,35 @@
+2026-12-22T03:40:33.860Z status=1
+/Users/vini/DevIa/atvvd-09/src/index.js
+  1:1  error  Function 'toVal' has a complexity of 12. Maximum allowed is 7  complexity
+
+✖ 1 problem (1 error, 0 warnings)
+classnames.js
+• • • • • • • • • • • • • • •   (15 / 15)
+
+index.js
+• • • • • • • • • • • •   (12 / 12)
+
+lite.js
+• • • • •   (5 / 5)
+
+  Total:     32
+  Passed:    32
+  Skipped:   0
+  Duration:  0.76ms
+REPROVADO | src | complexidade ≤ 7 e zero alertas | consulte diagnóstico acima
+2026-12-22T03:40:46.578Z status=0
+
+classnames.js
+• • • • • • • • • • • • • • •   (15 / 15)
+
+index.js
+• • • • • • • • • • • •   (12 / 12)
+
+lite.js
+• • • • •   (5 / 5)
+
+  Total:     32
+  Passed:    32
+  Skipped:   0
+  Duration:  0.85ms
+APROVADO | complexidade ≤ 7, zero alertas e testes verdes

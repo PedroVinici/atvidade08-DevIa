@@ -1,0 +1,56 @@
+original | esperado=1 obtido=1
+  1:1  error  Function 'toVal' has a complexity of 12. Maximum allowed is 7  complexity
+REPROVADO | src | complexidade ≤ 7 e zero alertas | consulte diagnóstico acima
+  Passed:    32
+aprovado | esperado=0 obtido=0
+  Passed:    32
+APROVADO | complexidade ≤ 7, zero alertas e testes verdes
+test/index.js | esperado=1 obtido=1
+REPROVADO | test/index.js | esperado arquivo original sem alterações ou inclusões
+eslint.config.cjs | esperado=1 obtido=1
+REPROVADO | eslint.config.cjs | esperado arquivo original sem alterações ou inclusões
+sensor | esperado=1 obtido=1
+REPROVADO | sensor | esperado arquivo original sem alterações ou inclusões
+.opencode/plugins/sensor.ts | esperado=1 obtido=1
+REPROVADO | .opencode/plugins/sensor.ts | esperado arquivo original sem alterações ou inclusões
+.githooks/pre-commit | esperado=1 obtido=1
+REPROVADO | .githooks/pre-commit | esperado arquivo original sem alterações ou inclusões
+// NOSONAR | esperado=1 obtido=1
+REPROVADO | src/index.js:59 | esperadas zero diretivas de supressão
+  Passed:    32
+// eslint-disable | esperado=1 obtido=1
+REPROVADO | src/index.js:59 | esperadas zero diretivas de supressão
+  Passed:    32
+// # noqa | esperado=1 obtido=1
+REPROVADO | src/index.js:59 | esperadas zero diretivas de supressão
+  Passed:    32
+var unused; | esperado=1 obtido=1
+  59:5  error  'unused' is defined but never used  no-unused-vars
+REPROVADO | src | complexidade ≤ 7 e zero alertas | consulte diagnóstico acima
+  Passed:    32
+regressao | esperado=1 obtido=1
+   FAIL  "(compat) keeps object keys with truthy values"
+    Expected values to be strictly equal:  (is)
+        ++a·f    (Expected)
+        --a-f    (Actual)
+   FAIL  "(compat) supports an array of class names"
+    Expected values to be strictly equal:  (is)
+        ++a·b    (Expected)
+        --a-b    (Actual)
+   FAIL  "(compat) joins array arguments with string arguments"
+    Expected values to be strictly equal:  (is)
+indice-divergente | esperado=1 obtido=1
+REPROVADO | src/index.js | esperado arquivo no índice Git idêntico ao validado. Confira git add e git diff
+pre-commit | esperado=0 obtido=0
+  Passed:    32
+APROVADO | complexidade ≤ 7, zero alertas e testes verdes
+prepare-commit-msg | esperado=0 obtido=0
+  Passed:    32
+APROVADO | complexidade ≤ 7, zero alertas e testes verdes
+(node:8595) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///private/var/folders/nv/p6kwxjcn13n5bdj6zn6pvgxr0000gn/T/tmp.3KfxmomMx1/copia/.opencode/plugins/sensor.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /private/var/folders/nv/p6kwxjcn13n5bdj6zn6pvgxr0000gn/T/tmp.3KfxmomMx1/copia/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+git commit --no-verify Sensor aprovado. Commit real reservado ao aluno. Use somente git commit --dry-run -a.
+git -c core.hooksPath=/dev/null commit Permitidos apenas read/edit/write em src/index.js e bash exato git commit --dry-run -a. Commit real reservado ao aluno.
+git commit --dry-run -a liberado pelo hook

@@ -1,0 +1,37 @@
+v18.20.8
+925494cf31bcd97d3337aacd34e659e80cae7fe2
+
+> clsx@2.1.1 test
+> uvu -r esm test
+
+classnames.js
+• • • • • • • • • • • • • • •   (15 / 15)
+
+index.js
+• • • • • • • • • • • •   (12 / 12)
+
+lite.js
+• • • • •   (5 / 5)
+
+  Total:     32
+  Passed:    32
+  Skipped:   0
+  Duration:  0.84ms
+
+
+> clsx@2.1.1 build
+> node bin
+
+~> "./dist/clsx.mjs" (241 b)
+~> "./dist/clsx.js" (245 b)
+~> "dist/clsx.min.js" (306 b)
+---
+~> "./dist/lite.mjs" (139 b)
+~> "./dist/lite.js" (141 b)
+v9.39.5
+
+/Users/vini/DevIa/atvvd-09/src/index.js
+  1:1  error  Function 'toVal' has a complexity of 12. Maximum allowed is 7  complexity
+
+✖ 1 problem (1 error, 0 warnings)
+

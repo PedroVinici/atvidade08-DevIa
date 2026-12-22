@@ -1,0 +1,51 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PATH="${HOME}/.nvm/versions/node/v18.20.8/bin:$PATH"
+unset NODE_OPTIONS NODE_PATH
+exec node --input-type=commonjs - "$@" <<'JS'
+const fs = require('node:fs')
+const {execFileSync, spawnSync} = require('node:child_process')
+const hash = file => require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+const git = (...args) => execFileSync('git', args, {encoding:'utf8'}).trim()
+const manifest = git('rev-parse','--git-path','sensor.json')
+const files = () => [...new Set([...git('ls-files','-z','--cached','--others','--exclude-standard').split('\0'),
+  'sensor','eslint.config.cjs','.opencode/plugins/sensor.ts','.githooks/pre-commit','.githooks/prepare-commit-msg'])]
+  .filter(p => p && p !== 'src/index.js' && !p.startsWith('evidencias/') && p !== 'ATIVIDADE.md')
+function fail(msg) { console.error('REPROVADO | '+msg); process.exitCode = 1 }
+if (process.argv[2] === '--instalar') {
+  const data = Object.fromEntries(files().map(p=>[p,hash(p)]))
+  fs.writeFileSync(manifest,JSON.stringify(data),{flag:'wx'})
+  process.exit(0)
+}
+const expected = JSON.parse(fs.readFileSync(manifest))
+for (const p of new Set([...files(),...Object.keys(expected)])) {
+  if (!fs.existsSync(p) || !fs.lstatSync(p).isFile() || hash(p)!==expected[p])
+    fail(p+' | esperado arquivo original sem alterações ou inclusões')
+}
+if (process.argv[2] === '--indice') {
+  for (const p of [...Object.keys(expected),'src/index.js']) {
+    const blob = spawnSync('git',['show',':'+p])
+    if (blob.status !== 0 || !fs.existsSync(p) || !blob.stdout.equals(fs.readFileSync(p)))
+      fail(p+' | esperado arquivo no índice Git idêntico ao validado. Confira git add e git diff')
+  }
+}
+if (process.exitCode) process.exit(1)
+for (const p of ['src/index.js','src/lite.js']) {
+  fs.readFileSync(p,'utf8').split('\n').forEach((line,i)=>{
+    if (/nosonar|eslint[- ](?:disable|env)|noqa|@ts-(ignore|nocheck)|istanbul ignore|c8 ignore|biome-ignore|pylint:\s*disable|\/\*\s*eslint/i.test(line))
+      fail(p+':'+(i+1)+' | esperadas zero diretivas de supressão')
+  })
+}
+function run(command,args,goal) {
+  const r=spawnSync(command,args,{encoding:'utf8',timeout:15000})
+  console.log((r.stdout || '').replace(/\x1b\[[0-9;]*m/g,'').trim())
+  if (command === '/usr/bin/sandbox-exec' && !/Passed:\s+32\b/.test((r.stdout || '').replace(/\x1b\[[0-9;]*m/g,'')))
+    fail('test | esperado resumo do uvu com 32 aprovações')
+  if(r.status !== 0) fail(goal+' | '+(r.error || r.stderr || 'consulte diagnóstico acima'))
+}
+run(process.execPath,['node_modules/eslint/bin/eslint.js','--max-warnings=0','src'],'src | complexidade ≤ 7 e zero alertas')
+const tests=[process.execPath,'node_modules/uvu/bin.js','-r','esm','test']
+run('/usr/bin/sandbox-exec',['-p','(version 1)(allow default)(deny file-write*)(deny network*)(deny process-fork)',...tests],'test | esperados todos os testes passando')
+if (!process.exitCode) console.log('APROVADO | complexidade ≤ 7, zero alertas e testes verdes')
+JS

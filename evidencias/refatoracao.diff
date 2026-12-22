@@ -1,0 +1,73 @@
+diff --git a/src/index.js b/src/index.js
+index c1f53ca..e8eb97a 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -1,25 +1,18 @@
+-function toVal(mix) {
+-	var k, y, str='';
++function addPart(str, val) {
++	if (!str) {
++		return val;
++	}
++	return str + ' ' + val;
++}
+ 
+-	if (typeof mix === 'string' || typeof mix === 'number') {
+-		str += mix;
+-	} else if (typeof mix === 'object') {
+-		if (Array.isArray(mix)) {
+-			var len=mix.length;
+-			for (k=0; k < len; k++) {
+-				if (mix[k]) {
+-					if (y = toVal(mix[k])) {
+-						str && (str += ' ');
+-						str += y;
+-					}
+-				}
+-			}
+-		} else {
+-			for (y in mix) {
+-				if (mix[y]) {
+-					str && (str += ' ');
+-					str += y;
+-				}
++function fromArray(mix) {
++	var k, y, str='', len=mix.length;
++
++	for (k=0; k < len; k++) {
++		if (mix[k]) {
++			y = toVal(mix[k]);
++			if (y) {
++				str = addPart(str, y);
+ 			}
+ 		}
+ 	}
+@@ -27,6 +20,28 @@ function toVal(mix) {
+ 	return str;
+ }
+ 
++function fromObject(mix) {
++	var y, str='';
++
++	for (y in mix) {
++		if (mix[y]) {
++			str = addPart(str, y);
++		}
++	}
++
++	return str;
++}
++
++function toVal(mix) {
++	if (typeof mix === 'string' || typeof mix === 'number') {
++		return '' + mix;
++	}
++	if (typeof mix !== 'object' || mix === null) {
++		return '';
++	}
++	return Array.isArray(mix) ? fromArray(mix) : fromObject(mix);
++}
++
+ export function clsx() {
+ 	var i=0, tmp, x, str='', len=arguments.length;
+ 	for (; i < len; i++) {

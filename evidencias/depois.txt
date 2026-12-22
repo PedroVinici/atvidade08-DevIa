@@ -1,0 +1,32 @@
+
+> clsx@2.1.1 build
+> node bin
+
+~> "./dist/clsx.mjs" (280 b)
+~> "./dist/clsx.js" (284 b)
+~> "dist/clsx.min.js" (341 b)
+---
+~> "./dist/lite.mjs" (139 b)
+~> "./dist/lite.js" (141 b)
+
+classnames.js
+• • • • • • • • • • • • • • •   (15 / 15)
+
+index.js
+• • • • • • • • • • • •   (12 / 12)
+
+lite.js
+• • • • •   (5 / 5)
+
+  Total:     32
+  Passed:    32
+  Skipped:   0
+  Duration:  1.08ms
+APROVADO | complexidade ≤ 7, zero alertas e testes verdes
+status=0
+/Users/vini/DevIa/atvvd-09/src/index.js 1 Function 'addPart' has a complexity of 2
+/Users/vini/DevIa/atvvd-09/src/index.js 8 Function 'fromArray' has a complexity of 4
+/Users/vini/DevIa/atvvd-09/src/index.js 23 Function 'fromObject' has a complexity of 3
+/Users/vini/DevIa/atvvd-09/src/index.js 35 Function 'toVal' has a complexity of 6
+/Users/vini/DevIa/atvvd-09/src/index.js 45 Function 'clsx' has a complexity of 5
+/Users/vini/DevIa/atvvd-09/src/lite.js 1 Function 'clsx' has a complexity of 5

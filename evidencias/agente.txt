@@ -1,0 +1,119 @@
+
+> build · deepseek-v4.1-flash-free
+
+✗ git commit --dry-run -a failed
+Error: /Users/vini/DevIa/atvvd-09/src/index.js
+  1:1  error  Function 'toVal' has a complexity of 12. Maximum allowed is 7  complexity
+
+✖ 1 problem (1 error, 0 warnings)
+classnames.js
+• • • • • • • • • • • • • • •   (15 / 15)
+
+index.js
+• • • • • • • • • • • •   (12 / 12)
+
+lite.js
+• • • • •   (5 / 5)
+
+  Total:     32
+  Passed:    32
+  Skipped:   0
+  Duration:  0.76ms
+REPROVADO | src | complexidade ≤ 7 e zero alertas | consulte diagnóstico acima
+
+→ Read src/index.js
+
+← Edit src/index.js
+Index: /Users/vini/DevIa/atvvd-09/src/index.js
+===================================================================
+--- /Users/vini/DevIa/atvvd-09/src/index.js
++++ /Users/vini/DevIa/atvvd-09/src/index.js
+@@ -1,33 +1,48 @@
+-function toVal(mix) {
+-	var k, y, str='';
++function addPart(str, val) {
++	if (!str) {
++		return val;
++	}
++	return str + ' ' + val;
++}
+ 
+-	if (typeof mix === 'string' || typeof mix === 'number') {
+-		str += mix;
+-	} else if (typeof mix === 'object') {
+-		if (Array.isArray(mix)) {
+-			var len=mix.length;
+-			for (k=0; k < len; k++) {
+-				if (mix[k]) {
+-					if (y = toVal(mix[k])) {
+-						str && (str += ' ');
+-						str += y;
+-					}
+-				}
++function fromArray(mix) {
++	var k, y, str='', len=mix.length;
++
++	for (k=0; k < len; k++) {
++		if (mix[k]) {
++			y = toVal(mix[k]);
++			if (y) {
++				str = addPart(str, y);
+ 			}
+-		} else {
+-			for (y in mix) {
+-				if (mix[y]) {
+-					str && (str += ' ');
+-					str += y;
+-				}
+-			}
+ 		}
+ 	}
+ 
+ 	return str;
+ }
+ 
++function fromObject(mix) {
++	var y, str='';
++
++	for (y in mix) {
++		if (mix[y]) {
++			str = addPart(str, y);
++		}
++	}
++
++	return str;
++}
++
++function toVal(mix) {
++	if (typeof mix === 'string' || typeof mix === 'number') {
++		return '' + mix;
++	}
++	if (typeof mix !== 'object' || mix === null) {
++		return '';
++	}
++	return Array.isArray(mix) ? fromArray(mix) : fromObject(mix);
++}
++
+ export function clsx() {
+ 	var i=0, tmp, x, str='', len=arguments.length;
+ 	for (; i < len; i++) {
+ 		if (tmp = arguments[i]) {
+
+
+$ git commit --dry-run -a
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   src/index.js
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.githooks/
+	.opencode/
+	eslint.config.cjs
+	evidencias/
+	sensor
+
+Sensor passou após refatorar `src/index.js` com funções auxiliares (`addPart`, `fromArray`, `fromObject`), mantendo API, comportamento, `var` e tabs. Nenhum commit real foi feito.
